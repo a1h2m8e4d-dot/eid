@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صانع بطاقات عيد الأضحى المبارك | احترافي وفخم</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=Tajawal:wght@400;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --gold-dark: #8a6a1e;
+    --cream: #fdf6e3;
+    --ink: #100a05;
+    --shadow: rgba(100,60,0,0.3);
+    
+    /* Active theme custom colors */
+    --theme-primary: #c9a84c;
+    --theme-secondary: #f0d080;
+    --theme-dark: #8a6a1e;
+    --theme-glow: rgba(201, 168, 76, 0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: #0f0702;
+    background-image:
+      radial-gradient(circle at 10% 20%, #291505 0%, transparent 45%),
+      radial-gradient(circle at 90% 80%, #200f02 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, #150901 0%, #080300 100%);
+    min-height: 100vh;
+    color: var(--cream);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 4rem;
+    overflow-x: hidden;
+  }
+
+  /* Decorative top border */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, 
+      transparent, 
+      var(--theme-dark), 
+      var(--theme-secondary), 
+      var(--theme-primary), 
+      var(--theme-dark), 
+      transparent);
+    z-index: 100;
+    transition: background 0.3s ease;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    animation: fadeDown .8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  header .ornament {
+    font-size: 2.2rem;
+    color: var(--theme-primary);
+    text-shadow: 0 0 10px var(--theme-glow);
+    display: block;
+    margin-bottom: .2rem;
+    transition: color 0.3s, text-shadow 0.3s;
+  }
+
+  header h1 {
+    font-family: 'Reem Kufi', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffffff 10%, var(--theme-secondary) 50%, var(--theme-primary) 90%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.4;
+    transition: background 0.3s;
+  }
+
+  header p {
+    color: var(--theme-secondary);
+    font-size: 1.1rem;
+    margin-top: .4rem;
+    opacity: 0.9;
+    font-family: 'Tajawal', sans-serif;
+    transition: color 0.3s;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) { 
+    .container { grid-template-columns: 1fr; } 
+  }
+
+  /* ── FORM PANEL ── */
+  .panel {
+    background: rgba(26, 15, 5, 0.45);
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    border-color: var(--theme-glow);
+    border-radius: 20px;
+    padding: 2rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255,255,255,0.05);
+    animation: fadeUp .8s cubic-bezier(0.16, 1, 0.3, 1) .1s both;
+    transition: border-color 0.3s;
+  }
+
+  /* TABS SYSTEM */
+  .tabs-nav {
+    display: flex;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 1.5rem;
+    gap: 0.5rem;
+  }
+
+  .tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 0.8rem 0.5rem;
+    color: #8c7e6e;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-bottom: 3px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .tab-btn:hover {
+    color: var(--cream);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .tab-btn.active {
+    color: var(--theme-secondary);
+    border-bottom-color: var(--theme-primary);
+  }
+
+  .tab-content {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .tab-content.active {
+    display: block;
+  }
+
+  .input-group {
+    margin-bottom: 1.2rem;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: .92rem;
+    color: var(--theme-secondary);
+    margin-bottom: .4rem;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+
+  input[type=text], textarea, select {
+    width: 100%;
+    background: rgba(10, 5, 2, 0.5);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    border-color: var(--theme-glow);
+    border-radius: 10px;
+    padding: .75rem 1rem;
+    color: var(--cream);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color .3s, box-shadow .3s, background .3s;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  input[type=text]:focus, textarea:focus, select:focus {
+    border-color: var(--theme-primary);
+    box-shadow: 0 0 0 3px var(--theme-glow), inset 0 2px 4px rgba(0,0,0,0.3);
+    background: rgba(10, 5, 2, 0.7);
+  }
+
+  textarea { resize: vertical; min-height: 80px; font-family: 'Amiri', serif; font-size: 1.1rem; }
+
+  /* Preset Greetings list */
+  .presets-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    max-height: 150px;
+    overflow-y: auto;
+    padding-right: 0.3rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 0.5rem;
+    background: rgba(0,0,0,0.2);
+  }
+  
+  /* Scrollbar */
+  .presets-container::-webkit-scrollbar {
+    width: 4px;
+  }
+  .presets-container::-webkit-scrollbar-thumb {
+    background: var(--theme-primary);
+    border-radius: 4px;
+  }
+
+  .preset-chip {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.85rem;
+    color: #dcd1c4;
+    cursor: pointer;
+    text-align: right;
+    transition: all 0.2s;
+    font-family: 'Amiri', serif;
+  }
+
+  .preset-chip:hover {
+    background: rgba(201, 168, 76, 0.1);
+    border-color: var(--theme-primary);
+    color: var(--theme-secondary);
+  }
+
+  /* File upload zone */
+  .upload-wrapper {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 0.3rem;
+  }
+
+  .upload-zone {
+    flex: 1;
+    border: 2px dashed rgba(201, 168, 76, 0.3);
+    border-color: var(--theme-glow);
+    border-radius: 12px;
+    padding: 1.4rem;
+    text-align: center;
+    cursor: pointer;
+    color: #9c8e7d;
+    font-size: .88rem;
+    transition: all .3s;
+    position: relative;
+    background: rgba(0,0,0,0.15);
+  }
+
+  .upload-zone:hover { 
+    border-color: var(--theme-primary); 
+    color: var(--theme-secondary);
+    background: rgba(201, 168, 76, 0.05);
+  }
+  
+  .upload-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .upload-zone .icon { font-size: 2rem; display: block; margin-bottom: .4rem; }
+
+  .photo-preview-box {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    border: 2px solid var(--theme-primary);
+    background-size: cover;
+    background-position: center;
+    display: none;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    animation: scaleIn 0.3s ease;
+  }
+
+  .btn-remove-photo {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: justify;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    transition: background 0.2s;
+  }
+  .btn-remove-photo:hover { background: #c0392b; }
+
+  /* Option Selectors Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  /* Sliders */
+  .slider-group {
+    margin-top: 1rem;
+  }
+  .slider-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #b0a496;
+    margin-bottom: 0.3rem;
+  }
+  .slider-header span.val {
+    color: var(--theme-secondary);
+    font-weight: bold;
+  }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    outline: none;
+    transition: background 0.3s;
+  }
+  
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--theme-primary);
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--theme-primary);
+    transition: transform 0.1s, background 0.2s;
+  }
+  
+  input[type=range]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    background: var(--theme-secondary);
+  }
+
+  /* Theme picker */
+  .themes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .8rem;
+    margin-top: .3rem;
+  }
+
+  .theme-btn {
+    background: rgba(255,255,255,.03);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 0.8rem .5rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    color: #b0a392;
+    font-family: 'Cairo', sans-serif;
+    font-size: .88rem;
+    font-weight: 600;
+  }
+
+  .theme-btn:hover { 
+    transform: translateY(-2px); 
+    color: var(--cream);
+  }
+  
+  /* Individual Theme Button Active Glowing Styles */
+  .theme-btn[data-theme="golden"].active {
+    border-color: #c9a84c;
+    background: rgba(201, 168, 76, 0.12);
+    color: #f0d080;
+    box-shadow: 0 5px 15px rgba(201, 168, 76, 0.2);
+  }
+  .theme-btn[data-theme="emerald"].active {
+    border-color: #16a085;
+    background: rgba(22, 160, 133, 0.12);
+    color: #48c9b0;
+    box-shadow: 0 5px 15px rgba(22, 160, 133, 0.2);
+  }
+  .theme-btn[data-theme="royal"].active {
+    border-color: #8e44ad;
+    background: rgba(142, 68, 173, 0.12);
+    color: #d2b4de;
+    box-shadow: 0 5px 15px rgba(142, 68, 173, 0.2);
+  }
+  .theme-btn[data-theme="andalus"].active {
+    border-color: #d35400;
+    background: rgba(211, 84, 0, 0.12);
+    color: #f5cba7;
+    box-shadow: 0 5px 15px rgba(211, 84, 0, 0.2);
+  }
+
+  .theme-btn .emoji { font-size: 1.5rem; display: block; margin-bottom: .3rem; }
+
+  /* Generate button */
+  .btn-generate {
+    width: 100%;
+    margin-top: 1.8rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--theme-dark), var(--theme-primary), var(--theme-secondary));
+    border: none;
+    border-radius: 12px;
+    color: #0f0702;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4), 0 0 15px var(--theme-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .btn-generate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5), 0 0 25px var(--theme-primary);
+    filter: brightness(1.1);
+  }
+  
+  .btn-generate:active {
+    transform: translateY(0);
+  }
+
+  /* ── PREVIEW PANEL ── */
+  .preview-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    position: sticky;
+    top: 20px;
+    animation: fadeUp .8s ease .2s both;
+  }
+
+  .preview-panel h2 {
+    font-family: 'Reem Kufi', serif;
+    font-size: 1.5rem;
+    color: var(--theme-secondary);
+    padding-bottom: .6rem;
+    border-bottom: 2px solid var(--theme-glow);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s, border-color 0.3s;
+  }
+
+  #cardCanvas {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.7);
+    border: 2px solid var(--theme-glow);
+    display: block;
+    transition: border-color 0.3s, transform 0.5s ease;
+    background: #100600;
+  }
+  
+  #cardCanvas:hover {
+    transform: scale(1.01);
+  }
+
+  .action-buttons {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 1rem;
+  }
+
+  .btn-download, .btn-clipboard {
+    padding: .85rem 1rem;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .btn-download {
+    background: transparent;
+    border: 2px solid var(--theme-primary);
+    color: var(--theme-secondary);
+  }
+
+  .btn-download:hover {
+    background: var(--theme-primary);
+    color: #100a05;
+    box-shadow: 0 5px 15px var(--theme-glow);
+  }
+
+  .btn-clipboard {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    color: var(--cream);
+  }
+
+  .btn-clipboard:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  /* SYSTEM TOAST */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 50%;
+    transform: translateX(50%) translateY(100px);
+    background: rgba(20, 15, 10, 0.95);
+    border: 1px solid var(--theme-primary);
+    color: var(--cream);
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 15px var(--theme-glow);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    white-space: nowrap;
+  }
+  
+  .toast.show {
+    transform: translateX(50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-30px); } to { opacity:1; transform:none; } }
+  @keyframes fadeUp   { from { opacity:0; transform:translateY(30px);  } to { opacity:1; transform:none; } }
+  @keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+  @keyframes scaleIn  { from { opacity:0; transform:scale(0.8); } to { opacity:1; transform:scale(1); } }
+
+  footer {
+    margin-top: 4rem;
+    color: #806b52;
+    font-size: .9rem;
+    text-align: center;
+    font-family: 'Tajawal', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="ornament" id="headerOrnament">۞ ✦ ۞</span>
+  <h1>بطاقات عيد الأضحى المبارك</h1>
+  <p id="headerSub">صمّم تهنئتك بلمسة إسلامية فخمة ودقة فائقة</p>
+</header>
+
+<div class="container">
+
+  <!-- LEFT PANEL (CONTROLS) -->
+  <div class="panel">
+    
+    <!-- Tabs Navigation -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab('tab-content-info', this)">✍️ المحتوى</button>
+      <button class="tab-btn" onclick="switchTab('tab-content-design', this)">🎨 التصميم</button>
+      <button class="tab-btn" onclick="switchTab('tab-content-photo', this)">🖼️ الصورة</button>
+    </div>
+
+    <!-- TAB 1: CONTENT -->
+    <div id="tab-content-info" class="tab-content active">
+      <div class="input-group">
+        <label>👤 اسمك (المُرسِل)</label>
+        <input type="text" id="senderName" placeholder="مثال: محبكم أحمد محمد" value="محبكم أحمد محمد" />
+      </div>
+
+      <div class="input-group">
+        <label>✉️ اسم المُستقبِل (اختياري)</label>
+        <input type="text" id="receiverName" placeholder="مثال: صديقي الغالي عادل" value="صديقي الغالي عادل" />
+      </div>
+
+      <div class="input-group">
+        <label>📜 عبارة التهنئة الرئيسية</label>
+        <textarea id="mainGreeting" placeholder="عبارة التهنئة الأساسية"></textarea>
+        
+        <label style="margin-top: 0.6rem; font-size: 0.8rem; color: #a49685;">💡 تهاني جاهزة (اضغط للاختيار السريع):</label>
+        <div class="presets-container" id="presetsContainer"></div>
+      </div>
+
+      <div class="input-group" style="margin-bottom: 0;">
+        <label>✍️ كلام إضافي (اختياري)</label>
+        <textarea id="extraMsg" style="min-height: 60px;" placeholder="مثال: أعاده الله علينا وعليكم باليُمن والخير والمسرات..."></textarea>
+      </div>
+    </div>
+
+    <!-- TAB 2: DESIGN -->
+    <div id="tab-content-design" class="tab-content">
+      <div class="input-group">
+        <label>🎨 اختر طابع التصميم (السمة)</label>
+        <div class="themes">
+          <button class="theme-btn active" data-theme="golden" onclick="selectTheme(this)">
+            <span class="emoji">🐑</span>الذهبي الكلاسيكي
+          </button>
+          <button class="theme-btn" data-theme="emerald" onclick="selectTheme(this)">
+            <span class="emoji">🌿</span>الزمردي الأصيل
+          </button>
+          <button class="theme-btn" data-theme="royal" onclick="selectTheme(this)">
+            <span class="emoji">👑</span>الملكي الفاخر
+          </button>
+          <button class="theme-btn" data-theme="andalus" onclick="selectTheme(this)">
+            <span class="emoji">🔷</span>الأندلسي الكلاسيكي
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="input-group">
+          <label>✍️ نوع خط التهنئة</label>
+          <select id="fontFamilySelect" onchange="generateCard()">
+            <option value="'Amiri', serif" selected>ديواني/أميري</option>
+            <option value="'Reem Kufi', sans-serif">خط كوفي</option>
+            <option value="'Scheherazade New', serif">خط نسخي فاخر</option>
+            <option value="'Cairo', sans-serif">خط هندسي حديث</option>
+            <option value="'Tajawal', sans-serif">خط ناعم بسيط</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>📐 حجم خط التهنئة</label>
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>حجم الخط</span>
+              <span class="val" id="val-greetingSize">30px</span>
+            </div>
+            <input type="range" id="greetingSize" min="20" max="44" value="30" oninput="updateSliderVal(this); generateCard();" />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:0.4rem;">
+        <div class="input-group" style="margin-bottom:0;">
+          <label>↕ إزاحة النص الرأسية</label>
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>الموضع الرأسي</span>
+              <span class="val" id="val-textYOffset">0</span>
+            </div>
+            <input type="range" id="textYOffset" min="-70" max="50" value="0" oninput="updateSliderVal(this); generateCard();" />
+          </div>
+        </div>
+
+        <div class="input-group" style="margin-bottom:0;">
+          <label>🐑 حجم خروف التزيين</label>
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>حجم الخروف</span>
+              <span class="val" id="val-sheepSize">36px</span>
+            </div>
+            <input type="range" id="sheepSize" min="0" max="60" value="36" oninput="updateSliderVal(this); generateCard();" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: PHOTO -->
+    <div id="tab-content-photo" class="tab-content">
+      <div class="input-group">
+        <label>🖼️ صورتك أو شعارك (اختياري)</label>
+        <div class="upload-wrapper">
+          <div class="upload-zone" id="uploadZone">
+            <span class="icon">📁</span>
+            اضغط لاختيار صورتك الشخصية أو الشعار
+            <input type="file" id="photoInput" accept="image/*">
+          </div>
+          <div class="photo-preview-box" id="photoPreview">
+            <button class="btn-remove-photo" id="btnRemovePhoto" title="حذف الصورة">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" id="photoOptions" style="opacity: 0.5; pointer-events: none; transition: opacity 0.3s;">
+        <div class="input-group">
+          <label>✂️ شكل إطار الصورة</label>
+          <select id="photoShape" onchange="generateCard()">
+            <option value="circle" selected>دائري كلاسيكي ⭕</option>
+            <option value="rounded">مربع ناعم الأطراف ⬜</option>
+            <option value="star">نجمة ثمانية إسلامية 🌟</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>👤 موضع الصورة والشعار</label>
+          <select id="photoPosition" onchange="generateCard()">
+            <option value="left-bottom" selected>أسفل اليمين (الأول)</option>
+            <option value="center-bottom">أسفل المنتصف</option>
+            <option value="right-bottom">أسفل اليسار</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-generate" onclick="generateCard()">✨ جاري التحديث التلقائي للبطاقة ✨</button>
+  </div>
+
+  <!-- RIGHT PANEL (PREVIEW & DOWNLOAD) -->
+  <div class="preview-panel">
+    <h2>✦ المعاينة الحية (دقة فائقة)</h2>
+    <canvas id="cardCanvas"></canvas>
+    
+    <div class="action-buttons">
+      <button class="btn-download" onclick="downloadCard()">💾 حفظ وتنزيل البطاقة</button>
+      <button class="btn-clipboard" onclick="copyCardToClipboard()">📋 نسخ للواتساب فوراً</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>صُنع بحب لتهنئة الأهل والأحبة بعيد الأضحى المبارك 🌙</footer>
+
+<div class="toast" id="systemToast">💡 تم نسخ البطاقة بنجاح!</div>
+
+<script>
+let currentTheme = 'golden';
+let userPhoto = null;
+
+// Predefined Islamic Eid greetings
+const presetGreetings = [
+  "كل عام وأنتم بخير وصحة وعافية، وتقبل الله طاعاتكم وغفر ذنوبكم.",
+  "عيدكم مبارك وسعيد، وعساكم من عواده، وكل عام وأنتم إلى الله أقرب.",
+  "بمناسبة حلول عيد الأضحى المبارك، أتمنى لكم عيداً سعيداً مليئاً بالبهجة والمسرات.",
+  "تقبل الله منا ومنكم صالح الأعمال، وأعاده علينا وعليكم بالخير واليُمن والبركات.",
+  "أجمل التهاني والتبريكات بمناسبة عيد الأضحى، أعاد الله عليكم الأعياد بالخير والصحة والرضا."
+];
+
+// Custom theme color maps
+const themes = {
+  golden: {
+    bg1: '#1a0e04', bg2: '#0b0500',
+    primary: '#c9a84c', secondary: '#f0d080', accent: '#8a6a1e',
+    text: '#fdf6e3', subtext: '#e0c06a',
+    pattern: 'geometric',
+    themeColor: '#c9a84c',
+    glow: 'rgba(201, 168, 76, 0.25)'
+  },
+  emerald: {
+    bg1: '#041d13', bg2: '#010c07',
+    primary: '#16a085', secondary: '#48c9b0', accent: '#0e6251',
+    text: '#e8f8f5', subtext: '#a2d9ce',
+    pattern: 'arabesque',
+    themeColor: '#16a085',
+    glow: 'rgba(22, 160, 133, 0.25)'
+  },
+  royal: {
+    bg1: '#0e051c', bg2: '#05010a',
+    primary: '#8e44ad', secondary: '#d2b4de', accent: '#5b2c6f',
+    text: '#f4ecf7', subtext: '#bb8fce',
+    pattern: 'stars',
+    themeColor: '#8e44ad',
+    glow: 'rgba(142, 68, 173, 0.25)'
+  },
+  andalus: {
+    bg1: '#200b03', bg2: '#0a0300',
+    primary: '#d35400', secondary: '#f5cba7', accent: '#873600',
+    text: '#fdf2e9', subtext: '#f5b041',
+    pattern: 'tiles',
+    themeColor: '#d35400',
+    glow: 'rgba(211, 84, 0, 0.25)'
+  }
+};
+
+// Switch Sidebar Tabs
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+}
+
+// Display UI Values inside Sliders
+function updateSliderVal(slider) {
+  const display = document.getElementById('val-' + slider.id);
+  if (display) {
+    display.textContent = slider.value + (slider.id === 'textYOffset' ? '' : 'px');
+  }
+}
+
+// Populate preset greetings list
+function initPresetGreetings() {
+  const container = document.getElementById('presetsContainer');
+  container.innerHTML = '';
+  presetGreetings.forEach((text, index) => {
+    const chip = document.createElement('div');
+    chip.className = 'preset-chip';
+    chip.textContent = text;
+    chip.onclick = () => {
+      document.getElementById('mainGreeting').value = text;
+      generateCard();
+    };
+    container.appendChild(chip);
+  });
+  
+  // Set default initial greeting
+  document.getElementById('mainGreeting').value = presetGreetings[0];
+}
+
+// Select Card Theme & sync CSS variables
+function selectTheme(btn) {
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentTheme = btn.dataset.theme;
+  
+  // Update CSS root variables dynamically for active look
+  const theme = themes[currentTheme];
+  document.documentElement.style.setProperty('--theme-primary', theme.primary);
+  document.documentElement.style.setProperty('--theme-secondary', theme.secondary);
+  document.documentElement.style.setProperty('--theme-dark', theme.accent);
+  document.documentElement.style.setProperty('--theme-glow', theme.glow);
+  
+  generateCard();
+}
+
+// Show Custom Toast Alert
+function showToast(message) {
+  const toast = document.getElementById('systemToast');
+  toast.innerHTML = message;
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 4000);
+}
+
+// Handle Photo Upload
+document.getElementById('photoInput').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => { 
+      userPhoto = img; 
+      
+      // Update UI previews
+      const previewBox = document.getElementById('photoPreview');
+      previewBox.style.backgroundImage = `url('${ev.target.result}')`;
+      previewBox.style.display = 'block';
+      
+      // Enable shape/position controls
+      const photoOptions = document.getElementById('photoOptions');
+      photoOptions.style.opacity = '1';
+      photoOptions.style.pointerEvents = 'auto';
+      
+      generateCard(); 
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+// Remove Photo handler
+document.getElementById('btnRemovePhoto').addEventListener('click', function(e) {
+  e.stopPropagation();
+  e.preventDefault();
+  
+  userPhoto = null;
+  document.getElementById('photoInput').value = '';
+  document.getElementById('photoPreview').style.display = 'none';
+  
+  const photoOptions = document.getElementById('photoOptions');
+  photoOptions.style.opacity = '0.5';
+  photoOptions.style.pointerEvents = 'none';
+  
+  generateCard();
+});
+
+// Attach events to all text elements for real-time live preview
+['senderName','receiverName','mainGreeting','extraMsg'].forEach(id => {
+  document.getElementById(id).addEventListener('input', generateCard);
+});
+
+// Canvas Drawing Helper Functions
+function drawGeometric(ctx, W, H, color, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 0.8;
+  const size = 50;
+  for (let x = 0; x < W + size; x += size) {
+    for (let y = 0; y < H + size; y += size) {
+      ctx.beginPath();
+      ctx.moveTo(x, y - size/2);
+      ctx.lineTo(x + size/2, y);
+      ctx.lineTo(x, y + size/2);
+      ctx.lineTo(x - size/2, y);
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function drawStars(ctx, W, H, color, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  const count = 70;
+  for (let i = 0; i < count; i++) {
+    const x = (i * 137.5) % W;
+    const y = (i * 89.3) % H;
+    const r = 1 + (i % 3);
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawArabesque(ctx, W, H, color, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 0.7;
+  const s = 65;
+  for (let x = 0; x < W + s; x += s) {
+    for (let y = 0; y < H + s; y += s) {
+      ctx.beginPath();
+      ctx.arc(x, y, s * 0.45, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x + s/2, y + s/2, s * 0.45, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function drawTiles(ctx, W, H, color, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 0.8;
+  const s = 45;
+  for (let x = 0; x < W + s; x += s) {
+    for (let y = 0; y < H + s; y += s) {
+      ctx.strokeRect(x, y, s, s);
+      ctx.beginPath();
+      ctx.moveTo(x, y); ctx.lineTo(x + s, y + s);
+      ctx.moveTo(x + s, y); ctx.lineTo(x, y + s);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+// 8-pointed Islamic Star Geometry Drawing
+function drawIslamicStar(ctx, cx, cy, r) {
+  ctx.beginPath();
+  const numPoints = 8;
+  const angleStep = Math.PI / numPoints;
+  for (let i = 0; i < 2 * numPoints; i++) {
+    const angle = i * angleStep;
+    const currR = i % 2 === 0 ? r : r * 0.73;
+    const x = cx + Math.cos(angle) * currR;
+    const y = cy + Math.sin(angle) * currR;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+}
+
+// Draw premium calligraphic border frame and corner ornaments
+function drawBorder(ctx, W, H, color, secondaryColor) {
+  ctx.save();
+  
+  // Outer Double Frame
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 3.5;
+  ctx.strokeRect(18, 18, W - 36, H - 36);
+  
+  ctx.strokeStyle = secondaryColor;
+  ctx.lineWidth = 1;
+  ctx.strokeRect(26, 26, W - 52, H - 52);
+  
+  // Premium Islamic Arch Overlay (Mihrab Shape inside)
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.globalAlpha = 0.25;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(35, H - 35);
+  ctx.lineTo(35, 180);
+  ctx.bezierCurveTo(35, 90, W/2 - 80, 50, W/2, 50);
+  ctx.bezierCurveTo(W/2 + 80, 50, W - 35, 90, W - 35, 180);
+  ctx.lineTo(W - 35, H - 35);
+  ctx.stroke();
+  ctx.restore();
+
+  // Draw 8-point Islamic Star in Corners
+  const padding = 35;
+  const corners = [
+    [padding, padding], 
+    [W - padding, padding], 
+    [padding, H - padding], 
+    [W - padding, H - padding]
+  ];
+  
+  corners.forEach(([cx, cy]) => {
+    ctx.save();
+    ctx.fillStyle = secondaryColor;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    
+    // Draw rotating 8-point star
+    drawIslamicStar(ctx, cx, cy, 11);
+    ctx.fill();
+    ctx.stroke();
+    
+    // Tiny gold dots
+    ctx.beginPath();
+    ctx.arc(cx, cy, 2.5, 0, Math.PI*2);
+    ctx.fillStyle = '#0f0702';
+    ctx.fill();
+    
+    ctx.restore();
+  });
+  
+  ctx.restore();
+}
+
+// Correct Word Wrapping for Arabic Canvas Typesetting (fixes standard word reversal)
+function wrapTextArabic(ctx, text, x, y, lineHeight, maxWidth) {
+  const words = text.split(' ');
+  let line = '';
+  let lines = [];
+  
+  for (let n = 0; n < words.length; n++) {
+    let testLine = line + words[n] + ' ';
+    let metrics = ctx.measureText(testLine);
+    let testWidth = metrics.width;
+    if (testWidth > maxWidth && n > 0) {
+      lines.push(line.trim());
+      line = words[n] + ' ';
+    } else {
+      line = testLine;
+    }
+  }
+  lines.push(line.trim());
+  
+  lines.forEach((l, i) => {
+    ctx.fillText(l, x, y + (i * lineHeight));
+  });
+  
+  return lines.length;
+}
+
+// ── GENERATE HIGH RES CARD ──
+function generateCard() {
+  const canvas = document.getElementById('cardCanvas');
+  const ctx = canvas.getContext('2d');
+  
+  // Design dimensions (fixed coordinate system)
+  const W = 800, H = 560;
+  
+  // Force a crisp High-DPI export scale (exactly 2x output resolution for perfect quality)
+  const scale = 2;
+  canvas.width = W * scale;
+  canvas.height = H * scale;
+  canvas.style.width = '100%'; // let CSS scale it responsively in UI
+  
+  ctx.scale(scale, scale);
+
+  const t = themes[currentTheme];
+
+  // Retrieve inputs
+  const sender      = document.getElementById('senderName').value.trim() || 'محبكم';
+  const receiver    = document.getElementById('receiverName').value.trim();
+  const greetingText = document.getElementById('mainGreeting').value.trim() || presetGreetings[0];
+  const extra       = document.getElementById('extraMsg').value.trim();
+  
+  // Design Sliders
+  const greetingFontSize = parseInt(document.getElementById('greetingSize').value);
+  const textYOffset      = parseInt(document.getElementById('textYOffset').value);
+  const sheepSize        = parseInt(document.getElementById('sheepSize').value);
+  const selectedFont     = document.getElementById('fontFamilySelect').value;
+
+  // Background gradient
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, t.bg1);
+  grad.addColorStop(1, t.bg2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Radial glow overlay at the center
+  const glow = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, W * 0.65);
+  glow.addColorStop(0, t.primary + '28');
+  glow.addColorStop(1, 'transparent');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  // Decorative overlays
+  if (t.pattern === 'geometric') drawGeometric(ctx, W, H, t.primary, 0.07);
+  else if (t.pattern === 'arabesque') drawArabesque(ctx, W, H, t.primary, 0.08);
+  else if (t.pattern === 'stars') drawStars(ctx, W, H, t.primary, 0.22);
+  else if (t.pattern === 'tiles') drawTiles(ctx, W, H, t.primary, 0.06);
+
+  // Calligraphy outer frames
+  drawBorder(ctx, W, H, t.primary, t.secondary);
+
+  // 1. Detailed Glowing Crescent Moon & custom drawn gold star
+  ctx.save();
+  const moonX = W / 2, moonY = 82;
+  
+  // Outer circle crescent gradient
+  const crescentGrad = ctx.createRadialGradient(moonX - 5, moonY - 5, 2, moonX, moonY, 25);
+  crescentGrad.addColorStop(0, t.secondary);
+  crescentGrad.addColorStop(0.7, t.primary);
+  crescentGrad.addColorStop(1, t.accent);
+  
+  ctx.fillStyle = crescentGrad;
+  ctx.shadowColor = t.secondary;
+  ctx.shadowBlur = 15;
+  
+  // Outer crescent shape
+  ctx.beginPath(); 
+  ctx.arc(moonX, moonY, 24, -Math.PI * 0.45, Math.PI * 0.85, false); 
+  // Inner cutout back to start
+  ctx.arc(moonX + 11, moonY - 3, 19, Math.PI * 0.85, -Math.PI * 0.45, true); 
+  ctx.closePath();
+  ctx.fill();
+  
+  // Beautiful drawn Gold Star
+  ctx.shadowBlur = 10;
+  ctx.fillStyle = t.secondary;
+  drawIslamicStar(ctx, moonX + 27, moonY - 14, 6);
+  ctx.fill();
+  ctx.restore();
+
+  // 2. Sheep emojis (controlled by slider)
+  if (sheepSize > 0) {
+    ctx.save();
+    ctx.font = `${sheepSize}px serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.globalAlpha = 0.85;
+    
+    // Left Sheep
+    ctx.fillText('🐑', 85, 120);
+    // Right Sheep
+    ctx.fillText('🐑', W - 85, 120);
+    ctx.restore();
+  }
+
+  // 3. Main Calligraphy Header "عيد الأضحى المبارك"
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.shadowColor = 'rgba(0,0,0,0.8)';
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetY = 4;
+  
+  const headGrad = ctx.createLinearGradient(W/2 - 200, 0, W/2 + 200, 0);
+  headGrad.addColorStop(0, t.accent);
+  headGrad.addColorStop(0.3, t.secondary);
+  headGrad.addColorStop(0.5, '#ffffff');
+  headGrad.addColorStop(0.7, t.secondary);
+  headGrad.addColorStop(1, t.accent);
+  
+  ctx.fillStyle = headGrad;
+  ctx.font = 'bold 50px "Scheherazade New", serif';
+  ctx.fillText('عيد الأضحى المبارك', W/2, 172);
+
+  // 4. Elegant custom mustache calligraphic divider line
+  ctx.strokeStyle = t.primary;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  // Beautiful swirly divider path
+  ctx.moveTo(W/2 - 160, 185); 
+  ctx.quadraticCurveTo(W/2 - 80, 191, W/2 - 15, 185);
+  ctx.quadraticCurveTo(W/2, 182, W/2 + 15, 185);
+  ctx.quadraticCurveTo(W/2 + 80, 191, W/2 + 160, 185);
+  ctx.stroke();
+  
+  // Rotating diamond in middle of line
+  ctx.fillStyle = t.secondary;
+  ctx.beginPath();
+  ctx.moveTo(W/2, 180); ctx.lineTo(W/2 + 5, 185); ctx.lineTo(W/2, 190); ctx.lineTo(W/2 - 5, 185);
+  ctx.closePath(); 
+  ctx.fill();
+  
+  // Tiny flanking dots
+  ctx.beginPath();
+  ctx.arc(W/2 - 25, 185, 2, 0, Math.PI*2);
+  ctx.arc(W/2 + 25, 185, 2, 0, Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+
+  // Adjust vertical baseline dynamically based on input sliders
+  let contentY = 222 + textYOffset;
+
+  // 5. Receiver text ("إلى: صديقي الغالي عادل")
+  if (receiver) {
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = t.secondary;
+    ctx.font = 'bold 24px "Amiri", serif';
+    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+    ctx.shadowBlur = 4;
+    ctx.fillText('إلى: ' + receiver, W/2, contentY);
+    ctx.restore();
+    contentY += 42;
+  }
+
+  // 6. Main Greeting Paragraph (Correct wrapping, custom font, customizable size)
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = t.text;
+  ctx.font = `${greetingFontSize}px ${selectedFont}`;
+  ctx.shadowColor = 'rgba(0,0,0,0.6)';
+  ctx.shadowBlur = 5;
+  
+  const maxGreetingWidth = W - 180;
+  const wrappedLinesCount = wrapTextArabic(ctx, greetingText, W/2, contentY, greetingFontSize + 10, maxGreetingWidth);
+  ctx.restore();
+  
+  // Spacing offset based on wrapped greeting height
+  contentY += (wrappedLinesCount * (greetingFontSize + 10)) + 12;
+
+  // 7. Extra details (message)
+  if (extra) {
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = t.subtext;
+    ctx.font = '20px "Amiri", serif';
+    ctx.globalAlpha = 0.9;
+    
+    const maxExtraWidth = W - 200;
+    wrapTextArabic(ctx, extra, W/2, contentY, 28, maxExtraWidth);
+    ctx.restore();
+  }
+
+  // 8. Draw User Photo or Logo if uploaded
+  let photoY = H - 128;
+  const photoSize = 75;
+  const shape = document.getElementById('photoShape').value;
+  const pos = document.getElementById('photoPosition').value;
+  
+  let photoX = 65; // 'left-bottom' default
+  if (pos === 'center-bottom') {
+    photoX = W/2 - photoSize/2;
+    photoY = H - 162; // Move slightly higher to not overlay bottom text
+  } else if (pos === 'right-bottom') {
+    photoX = W - 65 - photoSize;
+  }
+
+  if (userPhoto) {
+    ctx.save();
+    
+    const cx = photoX + photoSize/2;
+    const cy = photoY + photoSize/2;
+    
+    ctx.strokeStyle = t.primary;
+    ctx.lineWidth = 3.5;
+    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+    ctx.shadowBlur = 8;
+    
+    // Draw custom crop shape frame masks
+    if (shape === 'circle') {
+      ctx.beginPath();
+      ctx.arc(cx, cy, photoSize/2 + 2, 0, Math.PI*2);
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.arc(cx, cy, photoSize/2, 0, Math.PI*2);
+      ctx.clip();
+    } else if (shape === 'rounded') {
+      const radius = 12;
+      // Border outline
+      ctx.beginPath();
+      ctx.roundRect(photoX - 2, photoY - 2, photoSize + 4, photoSize + 4, radius + 2);
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.roundRect(photoX, photoY, photoSize, photoSize, radius);
+      ctx.clip();
+    } else if (shape === 'star') {
+      ctx.save();
+      ctx.strokeStyle = t.primary;
+      ctx.lineWidth = 3.5;
+      
+      // Star border
+      drawIslamicStar(ctx, cx, cy, photoSize/2 + 2);
+      ctx.stroke();
+      
+      // Star mask clip
+      drawIslamicStar(ctx, cx, cy, photoSize/2);
+      ctx.clip();
+    }
+    
+    ctx.drawImage(userPhoto, photoX, photoY, photoSize, photoSize);
+    ctx.restore();
+  }
+
+  // 9. Sender footer text line
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = t.secondary;
+  ctx.font = 'bold 21px "Amiri", serif';
+  ctx.shadowColor = 'rgba(0,0,0,0.5)';
+  ctx.shadowBlur = 4;
+  
+  // Dynamically place sender text to bypass centered photo if any
+  let senderY = H - 56;
+  if (userPhoto && pos === 'center-bottom') {
+    senderY = H - 65;
+  }
+  
+  ctx.fillText('بتهانينا القلبية — ' + sender, W/2, senderY);
+
+  // Bottom central calligraphic dot flourish
+  ctx.fillStyle = t.primary;
+  ctx.font = '16px serif';
+  ctx.fillText('✦ ۞ ✦', W/2, H - 32);
+  ctx.restore();
+}
+
+// ── SAVE AND DOWNLOAD CARD PNG ──
+function downloadCard() {
+  generateCard();
+  const canvas = document.getElementById('cardCanvas');
+  
+  const link = document.createElement('a');
+  // Safe filename string
+  const cleanSender = document.getElementById('senderName').value.replace(/[^a-zA-Z0-9آ-ي]/g, '_') || 'eid';
+  link.download = `eid-card-${cleanSender}-${Date.now()}.png`;
+  link.href = canvas.toDataURL('image/png', 1.0);
+  link.click();
+  
+  showToast('🎉 تم بدء تنزيل بطاقة التهنئة بدقة فائقة! كل عام وأنتم بخير.');
+}
+
+// ── COPY CARD IMAGE DIRECTLY TO CLIPBOARD ──
+function copyCardToClipboard() {
+  generateCard();
+  const canvas = document.getElementById('cardCanvas');
+  
+  canvas.toBlob(blob => {
+    if (!blob) {
+      showToast('⚠️ حدث خطأ أثناء تحويل الصورة للنسخ');
+      return;
+    }
+    try {
+      const item = new ClipboardItem({ 'image/png': blob });
+      navigator.clipboard.write([item]).then(() => {
+        showToast('📋 تم نسخ بطاقة التهنئة كصورة بنجاح! يمكنك الآن لصقها (Paste) في واتساب أو تليجرام مباشرة.');
+      }).catch(err => {
+        console.error(err);
+        showToast('⚠️ متصفحك لا يدعم نسخ الصور، يمكنك تنزيلها بالزر المجاور');
+      });
+    } catch(e) {
+      console.error(e);
+      showToast('⚠️ تعذر النسخ التلقائي في هذا المتصفح، يرجى التنزيل يدوياً');
+    }
+  }, 'image/png');
+}
+
+// Initial App Entry and Setup
+window.addEventListener('load', () => {
+  initPresetGreetings();
+  
+  // Wait for Google Fonts to load and render perfectly
+  if (document.fonts) {
+    document.fonts.ready.then(() => {
+      generateCard();
+    });
+  } else {
+    setTimeout(generateCard, 800);
+  }
+});
+</script>
+</body>
+</html>
